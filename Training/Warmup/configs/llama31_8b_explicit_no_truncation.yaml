@@ -1,0 +1,35 @@
+{
+  "model_name_or_path": "${LLAMA_MODEL_PATH}",
+  "train_file": "${FVCODE_ROOT}/Data/Warmup/clean_trajectory_warmup56.jsonl",
+  "output_dir": "${LLAMA_SFT_OUTPUT_DIR}",
+  "thinking_mode": "explicit",
+  "seed": 44,
+  "max_train_records": 56,
+  "num_epochs": 2,
+  "micro_batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 0.00002,
+  "warmup_steps": 2,
+  "weight_decay": 0,
+  "max_grad_norm": 1,
+  "max_length": 3072,
+  "max_prompt_length": 2048,
+  "max_response_length": 1024,
+  "dtype": "float16",
+  "device_map": "auto",
+  "gradient_checkpointing": true,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  }
+}
